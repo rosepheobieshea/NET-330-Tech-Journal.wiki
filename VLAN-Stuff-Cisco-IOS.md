@@ -6,7 +6,6 @@ vlan <number>
 name <name>
 exit
 ```
-wow you made a vlan
 
 **Assigning vlans single interface**
 ```
@@ -25,3 +24,25 @@ interface range fastEthernet0/1-12 (example)
 switchport access vlan 100
 exit
 ```
+
+**Switch a port from Access to Trunk**
+```
+enable
+conf t
+interface <interface>
+switchport trunk encapsulation dotlq
+switchport mode trunk
+exit
+```
+*Note:* `switchport trunk encapsulation dotlq` not used by layer 2 switches
+
+**Setting routing addresses for vlans**
+```
+enable
+conf t
+ip routing (enables routing for multi-layer switches)
+interface vlan <vlan#> 
+ip address <vlan routing address> <subnet mask>
+``` 
+
+***Don't forget to save your config!!***
