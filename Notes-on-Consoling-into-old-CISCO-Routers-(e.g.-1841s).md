@@ -1,5 +1,6 @@
-**Reccomended PuTTY Settings For Consoling In** \
+**Reccomended PuTTY Settings For Consoling In** 
 * *Note: Make sure to install from your distro's native repo as third party repos such as Flatpak may have issues with device permissions which will cause PuTTY to be unable to detect your console cable.* 
+* Plug in your console cable, then use `dmsg | grep USB` to which port the console cable is using. Make sure to run Putty with elevated priveleges so that it can access the cable device.
 * *Note Note: Copied from Prof. Ginter*
 ```
 Serial Line to Connect: Check with dmesg or similar
