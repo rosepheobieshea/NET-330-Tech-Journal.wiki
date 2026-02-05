@@ -1,3 +1,12 @@
+# Setting Hostname
+```
+enable
+conf t
+hostname <hostname>
+```
+
+
+# VLAN Configuration
 **Show Existing VLANs**
 `show vlans`
 
@@ -50,5 +59,12 @@ ip routing (enables routing for multi-layer switches)
 interface vlan <vlan#> 
 ip address <vlan routing address> <subnet mask>
 ``` 
+
+# RIP Configuration
+Add all the networks present on the adjacent routers to the table
+```
+router rip
+network <netowrk_ip>
+```
 
 ***Don't forget to save your config!!***
