@@ -1,0 +1,2 @@
+# Week 4
+This lab wasn't too bad. I messed myself up a bit with trying to connect one switch to another, and then to the router which messed things up. It was also a bit difficult to get RIP working initially because I didn't have all the VLANs configured on each interface. Once I solved these issues things went pretty smoothly.
