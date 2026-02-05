@@ -1,3 +1,9 @@
+**Show Existing VLANs**
+`show vlans`
+
+**Delete VLAN**
+`no vlan <vlan_number>`
+
 **Creating vlans**
 ```
 enable 
