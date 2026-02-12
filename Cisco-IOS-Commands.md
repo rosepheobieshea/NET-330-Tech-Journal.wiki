@@ -67,4 +67,20 @@ router rip
 network <netowrk_ip>
 ```
 
+# IP Helper
+Scoot DHCP requests/replies across different subnets 
+* *Note*: Make sure ip helper is enabled on the *opposite* physical or vlan interface from where the DHCP server is
+located. If you don't have any VLANs configured on your device then you can use physical interfaces, otherwise you have to use VLANs. Example: if our DHCP server is located on interface 0/0, only enable ip helper on interface 0/1. Check week 5 lab reflection for more details. 
+
+With physical interfaces:
+```
+interface <interface>
+ip helper-address <dhcp server address>
+```
+With VLAN interfaces:
+```
+interface vlan <vlan number>
+ip helper-address <dhcp server address>
+```
+
 ***Don't forget to save your config!!***
