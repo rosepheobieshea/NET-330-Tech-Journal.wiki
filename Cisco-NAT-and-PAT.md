@@ -47,3 +47,22 @@ Now that we have defined our inside and outside designations, we can configure o
 R1(config)#ip nat inside source static 10.0.0.2 50.0.0.1
 ```
 Notice that "inside" is used to designate that our 10.0.0.2 address originates from eth0 and should be translated to the address 50.0.0.1 to the outside interface serial0. 
+
+# Static PAT
+<img width="518" height="312" alt="{49E145A5-06E5-48CF-A807-F0C59483F97C}" src="https://github.com/user-attachments/assets/1ed52c12-34c5-4f3c-b204-26c93a12af87" /> \
+Lets assume we have already set our ethernet and serial interfaces to the appropriate addresses based off the above image. Define outside and inside interfaces, in this case eth0 will be our inside and serial0 will be our outside. \
+Now we will create a pool of public or outside addresses which our private or inside hosts on the 192.168.0.0 network can use. In this case the pool only has one address:
+```
+R1(config)#ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
+```
+We now to create an access list to define which clients are allowed to use the pool we just created:
+```
+R1(config)#access-list 1 permit 192.168.0.0 0.0.0.255
+```
+Notice we specified 192.168.0.0, this means that any client within that subnet is allowed to use the pool we just created.
+We now need to bind the access list and rule together and associate it with either the outside or inside interface. 
+```
+R1(config)#ip nat inside source list 1 pool test overload
+```
+With this command we are specifying that clients on the inside network from access list 1 can use the NAT pool "test". "Overload" specifies how many clients can use the IP address, in this case 64,000.
+
