@@ -1,6 +1,7 @@
 # Static Routing
 Take the following image as an example: \
 <img width="465" height="256" alt="{11A6227D-185F-40DA-84F3-5E13D426E1F0}" src="https://github.com/user-attachments/assets/4d97f820-0cdb-454c-9e47-9ac4ce06ed1d" /> \
+<img width="802" height="819" alt="{E87F8C35-2BDD-4B85-B4ED-AB860CDFA461}" src="https://github.com/user-attachments/assets/31fe6939-a821-42d5-b554-784b94eb4dce" /> \
 We need to connect the two routers together and then make each of the routers aware of the other networks on their neighboring routers. \
 Let's configure Router 1 (R1) first:
 ```
