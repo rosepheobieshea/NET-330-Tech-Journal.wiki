@@ -66,3 +66,48 @@ R1(config)#ip nat inside source list 1 pool test overload
 ```
 With this command we are specifying that clients on the inside network from access list 1 can use the NAT pool "test". "Overload" specifies how many clients can use the IP address, in this case 64,000.
 
+# Bringing it all together
+<img width="1104" height="745" alt="{EBF8F90B-3234-4300-A096-03E33140FF08}" src="https://github.com/user-attachments/assets/59d7bb7d-768a-430e-a435-f53a5193de7d" /> \
+## Configuring PAT
+Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server:
+* Remember: Foster and Skiff are using private IP addresses (192.168....) - so they can use a shared public IP to access Internet services (such as the Burlington Telecom Server)
+* Must demonstrate that NAT is working by showing ip nat translation table.  You will need to ping the server from CC pc's to generate entries in the table
+* Hint: access lists can have more than one network in them - just enter a "access-list 1 permit..." line for each network that is allowed (Skiff and Foster)
+* Remember: make sure to use an IP from the Champlain Public Network as the PAT pool address
+
+**Static Route** \
+First we need to direct all traffic coming through the router out to the IP address of the BT Telecom router, essentially our default gateway:
+`ip route 0.0.0.0 0.0.0.0 219.93.144.2`
+Notice that the first `0.0.0.0` is the ip address and the second one is the subnet mask.
+
+**Inside/Outside NAT** \
+We now need to define which inteface is the outside and which one is the inside:
+```
+interface fa0/0
+ip nat inside
+interface fa0/1
+ip nat outside
+```
+Remember that fa0/0 is facing the CC backbone network, while fa0/1 is facing the BT telecom network.
+
+**CC Router Access list** \
+Now we need to decide which subnets will be allowed to use the public IP address via PAT. Note the wildcard subnet mask, this stipulates which octets in the IP address may change and by how much. 
+```
+access-list 1 permit 192.168.1.0 0.0.0.255 (Foster network)
+access-list 1 permit 192.168.3.0 0.0.0.255 (Skiff network)
+```
+
+**CC Router PAT** \
+We specify the public IP address pool to be used, in this case only one address, and the subnet mask. Next, we tie the access list we just created to the IP pool.
+```
+ip nat pool champ_pool 219.93.144.120 219.93.144.120 netmask 255.255.255.0
+ip nat inside source list 1 pool champ_pool overload
+```
+
+**Checking** \
+Send a few pings from your host devices to the server to generate some entries and then run `sh ip nat trans` to see the active entries. 
+
+## Configuring Static NAT Route
+We want to be able to access the Ireland Datacenter public web server from the Burlington Server. The webserver has the address 192.168.7.2 and needs to be accessed by the 219.93.144.0 network. On the CC Border Router enter: \
+`ip nat inside source static 192.168.7.2 219.93.144.3` \
+The first IP address is of course the address of the web server, and the second address is what that server will be aliased as for the BT Telecom network. 
