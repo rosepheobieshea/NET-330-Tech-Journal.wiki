@@ -10,3 +10,8 @@ vlan 200: ip helper-address 10.2.6.2
 and so on and so forth 
 ```
 After getting past that trouble though, everything went super smoothly.
+
+# Week 7 - Issues and Troubleshooting
+I unfortunately could not figure out how to get my network working. The layer 3 switches in particular were giving me trouble. At first I couldn't figure out how to assign IP addresses to their backbone interfaces so they could talk to the router - then I remembered that I have to assign the IP address to the VLAN interface, and then set the physical interface to access that VLAN. \
+Once I got past that issue I am still unable to figure out how to get my end devices to communicate with any other parts of the network. My first instinct was to set up an IP route from the Edge networks to the backbone network, but that didn't work. My next instinct was to try to use PAT, but because it's a layer 3 switch I don't have any NAT capability. \
+I've consulted a few classmates, but they were having similar issues to myself and were ultimately unable to help. My tech journal and researching online also revealed few useful results. At this point I'm stuck.
