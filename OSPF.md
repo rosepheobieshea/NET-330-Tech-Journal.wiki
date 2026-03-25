@@ -10,6 +10,21 @@ network <network address> <wildcard subnet mask> area 0
 ```
 It is very important that you set the advertisement area to 0 as this designates the router you are currently on.
 
+# Authentication 
+There are two types of OSPF authentication availible for IOS, plaintext and MD5 cryptographic hashing. Never use plaintext. \
+Authenitication can be preformed on a per-interface basis like so:
+```
+interface <interface>
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <password>
+```
+
+It may be also assigned per ospf area:
+```
+router ospf 1
+area 0 authentication message-digest
+```
+
 ## Example
 <img width="703" height="568" alt="{E9DB54AB-55AF-474E-A047-EA402DC627F0}" src="https://github.com/user-attachments/assets/9f73469a-2500-445d-a1ee-886f9dc00f89" /> \
 Take this diagram for example. I want to set up OSPF for my East Router. I connect to the other routers on the backbone with the address 10.10.1.21/30 and to the East edge network with the address 10.10.20.1/24. Therefor I will need to advertise both networks on my router.
