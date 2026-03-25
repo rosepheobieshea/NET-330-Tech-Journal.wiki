@@ -1,0 +1,1 @@
+BGP is an exterior gateway protocol (EGP) which handles automatic routing between nodes on a WAN. Configuring BGP re
