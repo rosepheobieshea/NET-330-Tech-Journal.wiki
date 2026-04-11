@@ -1,2 +1,2 @@
 Welcome to rose's NET-330-Tech-Journal wiki! \
-![alt](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGFlOXBjcThlNG5uMGludTV2NHNhanZiN2h3ODZsMTh3NzBxZzhsNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohs81rDuEz9ioJzAA/giphy.gif)
+<img width=282 height="211" alt="image" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGFlOXBjcThlNG5uMGludTV2NHNhanZiN2h3ODZsMTh3NzBxZzhsNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohs81rDuEz9ioJzAA/giphy.gif" />
