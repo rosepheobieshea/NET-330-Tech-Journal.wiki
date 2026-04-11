@@ -5,7 +5,7 @@
 
 # Usage with examples
 Let us use the following network as an example. \
-<img width="638" height="376" alt="image" src="https://github.com/user-attachments/assets/e674c2a6-bdac-41f1-aa03-5a5618a3f661" /> \
+<img width="638" height="376" alt="image" src="https://github.com/user-attachments/assets/e674c2a6-bdac-41f1-aa03-5a5618a3f661" /> 
 ## Standard ACLs
 First let's pretend that I want to block all devices on the 10.0.2.0/24 network from accessing my server at 10.0.3.2. First I need to go my router and create an ACL:
 ```IOS
